@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Media extends Model
@@ -13,7 +14,8 @@ class Media extends Model
 
     protected $table = 'media';
 
-    protected $fillable = ['title', 'type', 'genre', 'score', 'episodes', 'vibe'];
+    // creator_id sengaja tidak di-fillable: diisi dari pengguna yang login, bukan dari request.
+    protected $fillable = ['title', 'type', 'genre', 'score', 'episodes', 'vibe', 'thumbnail_path'];
 
     protected $casts = [
         'score'    => 'float',
@@ -24,6 +26,12 @@ class Media extends Model
     public function users(): BelongsToMany
     {
         return $this->belongsToMany(User::class)->withTimestamps();
+    }
+
+    // Creator pemilik konten
+    public function creator(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'creator_id');
     }
 
     // Query scope: pencarian berdasarkan judul

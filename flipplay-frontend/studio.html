@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlipPlay - Creator Studio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="index.html">FlipPlay</a>
+    <a href="index.html">Beranda</a>
+    <a id="creator-studio-menu" class="hidden" href="studio.html">Creator Studio</a>
+    <a id="nav-login" href="login.html">Login</a>
+    <a id="nav-register" href="register.html">Register</a>
+    <span id="nav-user" class="hidden"></span>
+    <button id="btn-logout" class="secondary hidden" type="button">Logout</button>
+  </nav>
+  <main class="container">
+    <h1>Creator Studio</h1>
+    <div id="page-message" hidden></div>
+    <div class="two-col">
+      <form id="media-form" class="panel" novalidate>
+        <h2 id="form-title">Tambah konten</h2>
+        <label for="title">Judul</label>
+        <input type="text" id="title" name="title">
+        <span class="field-error" data-error-for="title"></span>
+        <label for="type">Jenis</label>
+        <select id="type" name="type">
+          <option value="">-- pilih --</option>
+          <option>Anime</option><option>Film</option><option>Series</option>
+        </select>
+        <span class="field-error" data-error-for="type"></span>
+        <label for="genre">Genre</label>
+        <input type="text" id="genre" name="genre">
+        <span class="field-error" data-error-for="genre"></span>
+        <label for="score">Skor (0-10)</label>
+        <input type="number" id="score" name="score" step="0.1">
+        <span class="field-error" data-error-for="score"></span>
+        <label for="episodes">Episode</label>
+        <input type="number" id="episodes" name="episodes">
+        <span class="field-error" data-error-for="episodes"></span>
+        <label for="vibe">Vibe</label>
+        <input type="text" id="vibe" name="vibe">
+        <span class="field-error" data-error-for="vibe"></span>
+        <label for="thumbnail">Cover (jpg, png, webp, maks 10 MB)</label>
+        <input type="file" id="thumbnail" name="thumbnail" accept="image/*">
+        <span class="field-error" data-error-for="thumbnail"></span>
+        <img id="preview" class="preview" alt="Pratinjau cover" hidden>
+        <div class="toolbar" style="margin-top:12px">
+          <button type="submit" id="submit-btn">Simpan</button>
+          <button type="button" id="cancel-btn" class="secondary" hidden>Batal ubah</button>
+        </div>
+      </form>
+      <section>
+        <h2>Konten milik saya</h2>
+        <div id="loading" class="loading" hidden><span class="spinner"></span>Memuat data...</div>
+        <div id="media-list" class="grid"></div>
+        <div id="empty" class="loading" hidden>Belum ada konten. Tambahkan lewat form.</div>
+        <div class="pager">
+          <button id="prev-btn" class="secondary" type="button">&laquo; Sebelumnya</button>
+          <span id="page-info" class="meta"></span>
+          <button id="next-btn" class="secondary" type="button">Berikutnya &raquo;</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/studio.js"></script>
+</body>
+</html>

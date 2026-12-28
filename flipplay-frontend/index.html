@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlipPlay - Beranda</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="index.html">FlipPlay</a>
+    <a href="index.html">Beranda</a>
+    <a id="creator-studio-menu" class="hidden" href="studio.html">Creator Studio</a>
+    <a id="nav-login" href="login.html">Login</a>
+    <a id="nav-register" href="register.html">Register</a>
+    <span id="nav-user" class="hidden"></span>
+    <button id="btn-logout" class="secondary hidden" type="button">Logout</button>
+  </nav>
+  <main class="container">
+    <h1>Katalog FlipPlay</h1>
+    <form id="search-form" class="toolbar" novalidate>
+      <input type="search" id="search-input" placeholder="Cari berdasarkan judul..." aria-label="Cari judul">
+      <button type="submit" id="search-btn">Cari</button>
+    </form>
+    <div id="page-message" hidden></div>
+    <div id="loading" class="loading" hidden><span class="spinner"></span>Memuat data...</div>
+    <div id="media-list" class="grid"></div>
+    <div id="empty" class="loading" hidden>Belum ada konten yang cocok.</div>
+    <div class="pager">
+      <button id="prev-btn" class="secondary" type="button">&laquo; Sebelumnya</button>
+      <span id="page-info" class="meta"></span>
+      <button id="next-btn" class="secondary" type="button">Berikutnya &raquo;</button>
+    </div>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

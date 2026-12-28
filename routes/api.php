@@ -1,16 +1,41 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\MediaController;
+use App\Http\Controllers\StudioMediaController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
-// CRUD Media (parameter route {media})
-Route::apiResource('media', MediaController::class)->parameters(['media' => 'media']);
 
-// Pengguna
-Route::apiResource('users', UserController::class)->only(['index', 'show']);
+Route::prefix('auth')->group(function () {
+    Route::post('register', [AuthController::class, 'register']);
+    Route::post('login', [AuthController::class, 'login']);
+});
 
-// Custom action: koleksi media milik pengguna (relasi many-to-many)
-Route::get('/users/{user}/collection', [UserController::class, 'collection']);
-Route::post('/users/{user}/collection', [UserController::class, 'addToCollection']);
-Route::delete('/users/{user}/collection/{media}', [UserController::class, 'removeFromCollection']);
+Route::apiResource('media', MediaController::class)
+    ->only(['index', 'show'])
+    ->parameters(['media' => 'media']);
+
+
+Route::middleware('auth:api')->group(function () {
+
+
+    Route::get('auth/me', [AuthController::class, 'me']);
+    Route::post('auth/logout', [AuthController::class, 'logout']);
+
+    Route::get('users/{user}/collection', [UserController::class, 'collection']);
+    Route::post('users/{user}/collection', [UserController::class, 'addToCollection']);
+    Route::delete('users/{user}/collection/{media}', [UserController::class, 'removeFromCollection']);
+
+
+    Route::middleware('role:creator')->group(function () {
+
+        Route::apiResource('users', UserController::class)->only(['index', 'show']);
+
+        Route::prefix('studio')->group(function () {
+            Route::apiResource('media', StudioMediaController::class)
+                ->names('studio.media')
+                ->parameters(['media' => 'media']);
+        });
+    });
+});
