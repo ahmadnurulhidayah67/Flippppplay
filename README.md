@@ -61,7 +61,7 @@ Catatan: ekstensi PHP `sodium` harus aktif (`php -m`). Pastikan `APP_URL=http://
 ## Dokumentasi endpoint
 Daftar lengkap method, endpoint, Auth, Role, dan deskripsi ada di [docs/API.md](docs/API.md).
 
-## Akun demo
+## Akun
 | Role | Email | Password |
 |---|---|---|
 | creator | creator@flipplay.test | password123 |
@@ -69,7 +69,7 @@ Daftar lengkap method, endpoint, Auth, Role, dan deskripsi ada di [docs/API.md](
 
 Akun baru dari halaman Register selalu berperan `user`. Akun creator hanya dibuat lewat seeder.
 
-## Alur demo singkat
+## Alur FlipPlay singkat
 1. Register akun baru, login: masuk beranda, menu Creator Studio tidak tampil.
 2. Buka `studio.html` langsung sebagai user: dialihkan ke login.
 3. Login sebagai creator: menu Creator Studio tampil. Tambah konten (kosongkan judul untuk melihat error per field), unggah cover, cek tampil di beranda.
@@ -89,7 +89,4 @@ Impor `docs/FlipPlay.postman_collection.json` ke Postman (variabel `base_url` su
 | `Could not open input file: artisan` | Jalankan perintah di folder project Laravel (yang ada `artisan`) |
 
 ## Pengembangan UAP (Development Challenge)
-_Diisi setelah UAP:_
-- **Fitur baru yang dikembangkan:** (tulis deskripsi singkat challenge dan fitur yang dibuat, beserta endpoint barunya)
-- **Cara menggunakan fitur baru:** (langkah singkat)
-- **Belum selesai atau masih ada kendala:** (tulis "tidak ada" jika semua selesai)
+
